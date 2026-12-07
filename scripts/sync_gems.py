@@ -5,7 +5,10 @@
 What is mirrored, and where, is declared in scripts/gems-manifest.json, one
 entry per source repository. A source names its local `checkout` (relative to
 the site), its `github` URL, an `images` folder of the site it owns, paths to
-`ignore`, its documents, and optionally `files` it publishes as they are:
+`ignore`, its documents, and optionally `files` it publishes as they are. A
+`huggingface` URL, where the repository is on the Hub too, is not read here:
+the site's `gemsMirror` filter turns each page's `source:` into the same file
+on the Hub, for the page's second button.
 
 - `specTable`: a README whose table lists chapters as
   `| # | [Title](file.md) | site group | contents |`. Each row becomes a page at

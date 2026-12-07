@@ -4,6 +4,7 @@ date: 2026-11-03
 lang: en
 language: Python
 repo: https://github.com/PloneMraz/dil-arc3
+mirror: https://huggingface.co/datasets/plonemraz/dil-arc3
 summary: 'An ARC-AGI-3 agent whose whole operation is the DIL protocol. Not a solver with a protocol wrapped around it: the protocol is the mechanism, and what the loop did can be read back from its record.'
 ---
 

@@ -4,6 +4,7 @@
       "name": "GEMs",
       "checkout": "../GEMs",
       "github": "https://github.com/PloneMraz/GEMs",
+      "huggingface": "https://huggingface.co/datasets/plonemraz/GEMs",
       "images": "visual/gems/body",
       "files": ["hardware/sim-model/gems.urdf"],
       "filesDir": "assets/gems",

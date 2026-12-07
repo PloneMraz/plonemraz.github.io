@@ -25,6 +25,12 @@ layout: base.njk
     <a class="btn" href="{{ source }}">
       <span data-l="en">Open on GitHub</span> <span data-l="vi">Mở trên GitHub</span>
     </a>
+    {%- set mirror = source | gemsMirror %}
+    {%- if mirror %}
+    <a class="btn" href="{{ mirror }}">
+      <span data-l="en">Open on Hugging Face</span> <span data-l="vi">Mở trên Hugging Face</span>
+    </a>
+    {%- endif %}
   </p>
   <p class="note">
     <span data-l="en">Snapshot of this document in the {{ sourceRepo or "GEMs" }} repository.

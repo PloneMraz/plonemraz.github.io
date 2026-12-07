@@ -164,6 +164,21 @@ module.exports = function (eleventyConfig) {
     );
   });
 
+  /* Bản Hugging Face của một tài liệu GEMs. `source:` của trang trỏ
+     vào GitHub ({github}/blob/HEAD/<path>); nguồn nào trong manifest
+     khai `huggingface` thì cùng path ấy nằm ở {huggingface}/blob/main/.
+     Suy ra lúc build, nên thêm nguồn không cần chép lại các trang. */
+  const gemsSources = require("./scripts/gems-manifest.json").sources;
+  eleventyConfig.addFilter("gemsMirror", function (source) {
+    for (const s of gemsSources) {
+      if (!s.huggingface) continue;
+      const prefix = s.github.replace(/\/+$/, "") + "/blob/HEAD/";
+      if (String(source || "").startsWith(prefix))
+        return s.huggingface.replace(/\/+$/, "") + "/blob/main/" + source.slice(prefix.length);
+    }
+    return "";
+  });
+
   /* Hai bộ lọc phục vụ mục lục đệ quy. docPath là đường dẫn tương
      đối trong content/gems, ví dụ "hardware/actuation". */
   eleventyConfig.addFilter("gemsParent", (p) => {
