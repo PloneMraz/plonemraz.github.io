@@ -194,6 +194,12 @@ Both halves load the [Umami](https://umami.is/) script. The vote widget (`_inclu
 
 Cite by DOI, which is listed on each paper's page. The PDFs in `content/corpus/` are mirrors kept for direct reading; the papers' home is the Hugging Face dataset [plonemraz/Plones_documents](https://huggingface.co/datasets/plonemraz/Plones_documents), which also publishes their Markdown sources.
 
+## Author
+
+Huỳnh Mai Phúc (Plone Mraz), ORCID [0009-0009-0571-7151](https://orcid.org/0009-0009-0571-7151)
+
+Code written with AI agent run by Claude Code (Anthropic)
+
 ## License
 
 [MIT](LICENSE) for the code in this repository. The papers are distributed under the terms of their home, [plonemraz/Plones_documents](https://huggingface.co/datasets/plonemraz/Plones_documents): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (its `LICENSE`), except *Expect, Collide, Revise*, dedicated to the public domain under CC0 1.0.
