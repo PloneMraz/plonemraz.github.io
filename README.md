@@ -130,7 +130,9 @@ summary: '...'
 ---
 ```
 
-Relative links in the snapshot (`LICENSE`, `src/...`) would 404 on the site; the `repoLinks` filter rewrites them to `<repo>/blob/HEAD/<path>`.
+Relative links in the snapshot (`LICENSE`, `src/...`) would 404 on the site; the `repoLinks` filter rewrites them to `<repo>/blob/HEAD/<path>` (`/blob/main/` on Hugging Face).
+
+A repository published in a second place too adds `mirror:` (`mirror: https://huggingface.co/datasets/plonemraz/<repo>`): the page shows a button for each, and `llms.txt` names both. `repo:` stays the primary, the one the relative links are rewritten to.
 
 ### A GEMs document
 

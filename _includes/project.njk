@@ -17,14 +17,19 @@ layout: base.njk
   {%- endif %}
 
   {%- if repo %}
+  {#  mirror: bản thứ hai của cùng repo ở nơi khác (dil-core có cả
+      GitHub lẫn Hugging Face). repo vẫn là bản chính: repoLinks dựa
+      vào nó để viết lại liên kết tương đối.  #}
   <p class="paper-actions">
-    <a class="btn" href="{{ repo }}">
-      {%- if "huggingface.co" in repo %}
+    {%- for url in [repo, mirror] %}{% if url %}
+    <a class="btn" href="{{ url }}">
+      {%- if "huggingface.co" in url %}
       <span data-l="en">Open on Hugging Face</span> <span data-l="vi">Mở trên Hugging Face</span>
       {%- else %}
       <span data-l="en">Open on GitHub</span> <span data-l="vi">Mở trên GitHub</span>
       {%- endif %}
     </a>
+    {%- endif %}{% endfor %}
   </p>
   {#  README chép về đây là một BẢN CHỤP. Repo gốc vẫn chạy tiếp,
       nên phải nói rõ để không ai tưởng đây là bản mới nhất.  #}
