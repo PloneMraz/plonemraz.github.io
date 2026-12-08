@@ -144,7 +144,7 @@ Playwright is deliberately **not** a dependency, because installing it pulls dow
 
 ```bash
 npm install --no-save playwright
-CHROMIUM_PATH="C:/Program Files/Google/Chrome/Application/chrome.exe" npm test
+CHROMIUM_PATH=/usr/bin/google-chrome npm test
 ```
 
 `CHROMIUM_PATH` points at any Chromium-based browser you already have, so there is usually nothing to download. Chrome and Edge both work. Only run `npx playwright install chromium` if you have neither.
