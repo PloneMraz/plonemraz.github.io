@@ -108,6 +108,12 @@ SafeHouse exists because most AI tools are built for productivity. This one is b
 
 Your data stays on your machine. Your companion belongs to you.
 
+## Author
+
+Huỳnh Mai Phúc (Plone Mraz), ORCID [0009-0009-0571-7151](https://orcid.org/0009-0009-0571-7151)
+
+Code written with an AI agent run by Claude Code (Anthropic)
+
 ## License
 
 MIT

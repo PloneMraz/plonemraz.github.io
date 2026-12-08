@@ -8,6 +8,7 @@ mirror: https://huggingface.co/datasets/plonemraz/dil-arc3
 summary: 'An ARC-AGI-3 agent whose whole operation is the DIL protocol. Not a solver with a protocol wrapped around it: the protocol is the mechanism, and what the loop did can be read back from its record.'
 ---
 
+
 # dil-arc3
 
 An [ARC-AGI-3](https://arcprize.org/arc-agi/3/) agent whose whole operation is the DIL protocol.
@@ -150,6 +151,12 @@ LOG.md            the history: every measurement, the designs replaced, the
 ```
 
 History — the measurements behind this README, the designs it replaced and the mistakes made on the way — is in [LOG.md](LOG.md).
+
+## Author
+
+Huỳnh Mai Phúc (Plone Mraz), ORCID [0009-0009-0571-7151](https://orcid.org/0009-0009-0571-7151)
+
+Code written with an AI agent run by Claude Code (Anthropic)
 
 ## Licence
 

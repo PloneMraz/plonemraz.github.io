@@ -8,6 +8,7 @@ mirror: https://huggingface.co/datasets/plonemraz/dil-core
 summary: 'Reference implementation of the DIL protocol: the standard of an agent, host included. It does not build the host; it holds the whole law by which data moves through it, and that law is never the actor.'
 ---
 
+
 # DIL — Data Integration Loop
 
 `dil-core` is a reference implementation of the **DIL protocol** ([`DIL-protocol-v0.4.0.md`](DIL-protocol-v0.4.0.md)): the standard protocol of an agent built on a self-enriching data-integration loop, operating in a purely informational environment, with an audit-ready `[event]` trail (durable when backed by the JSONL file sink).
@@ -308,13 +309,21 @@ One residual of the mind (`src/mind`): `languageModel` holds one expected value 
 
 ---
 
+## Author
+
+Huỳnh Mai Phúc (Plone Mraz), ORCID [0009-0009-0571-7151](https://orcid.org/0009-0009-0571-7151)
+
+Code written with an AI agent run by Claude Code (Anthropic)
+
+---
+
 ## Citation
 
 Machine-readable metadata lives in [`CITATION.cff`](CITATION.cff) (CFF 1.2.0) — GitHub builds its **Cite this repository** button from it. To cite this software directly:
 
 ```bibtex
 @software{huynh_dilcore_2026,
-  author  = {Huynh, Mai Phuc},
+  author  = {Huỳnh, Mai Phúc},
   title   = {dil-core: a reference implementation of the DIL (Data Integration Loop) protocol},
   year    = {2026},
   version = {0.3.0},

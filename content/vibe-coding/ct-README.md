@@ -143,11 +143,11 @@ None of this is needed for the offline engine, and none of it will be needed at 
 Playwright is deliberately **not** a dependency, because installing it pulls down a browser. To run the test:
 
 ```bash
-npm i -D playwright && npx playwright install chromium
-npm run test:detector
+npm install --no-save playwright
+CHROMIUM_PATH="C:/Program Files/Google/Chrome/Application/chrome.exe" npm test
 ```
 
-Set `CHROMIUM_PATH` to reuse a browser you already have.
+`CHROMIUM_PATH` points at any Chromium-based browser you already have, so there is usually nothing to download. Chrome and Edge both work. Only run `npx playwright install chromium` if you have neither.
 
 ---
 
@@ -210,6 +210,12 @@ This project is mostly an arrangement of other people's work:
 - [comic-text-detector](https://github.com/dmMaze/comic-text-detector) and [manga109-segmentation-bubble](https://huggingface.co/huyvux3005/manga109-segmentation-bubble) — prior art for the detector, and the intended replacement for the classical one.
 
 Check each model's own card for its licence and dataset terms before you ship anything built on it.
+
+## Author
+
+Huỳnh Mai Phúc (Plone Mraz), ORCID [0009-0009-0571-7151](https://orcid.org/0009-0009-0571-7151)
+
+Code written with an AI agent run by Claude Code (Anthropic)
 
 ## Licence
 
