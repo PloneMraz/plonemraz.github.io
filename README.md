@@ -198,7 +198,7 @@ Cite by DOI, which is listed on each paper's page. The PDFs in `content/corpus/`
 
 Huỳnh Mai Phúc (Plone Mraz), ORCID [0009-0009-0571-7151](https://orcid.org/0009-0009-0571-7151)
 
-Code written with AI agent run by Claude Code (Anthropic)
+Code written with an AI agent run by Claude Code (Anthropic)
 
 ## License
 
