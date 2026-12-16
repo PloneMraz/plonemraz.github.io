@@ -354,6 +354,64 @@
     });
   }
 
+  /* ---------- Lightbox ----------
+     Mỗi ảnh nhỏ là một <a> trỏ thẳng tới ảnh lớn, nên khi tắt JS thì
+     bấm vào vẫn mở được ảnh. Bắt theo data-full chứ không theo .shot,
+     để ảnh minh hoạ của trang giới thiệu cũng mở trong khung.
+     Khối này phải đứng TRƯỚC phần tìm kiếm: phần đó có thể return sớm. */
+  var lbox = document.getElementById('lbox');
+  var shots = [].slice.call(document.querySelectorAll('a[data-full]'));
+  if (lbox && shots.length) {
+    var big = document.getElementById('lbox-img');
+    var counter = document.getElementById('lbox-count');
+    var closeBtn = document.getElementById('lbox-close');
+    var prevBtn = document.getElementById('lbox-prev');
+    var nextBtn = document.getElementById('lbox-next');
+    var at = 0;
+
+    // Chỉ có một ảnh thì không có gì để lật
+    prevBtn.hidden = nextBtn.hidden = counter.hidden = shots.length < 2;
+
+    function showShot(i) {
+      at = (i + shots.length) % shots.length;
+      var thumb = shots[at].querySelector('img');
+      big.src = shots[at].getAttribute('data-full');
+      big.alt = thumb ? thumb.alt : '';
+      counter.textContent = (at + 1) + ' / ' + shots.length;
+    }
+    function openBox(i) {
+      showShot(i);
+      lbox.classList.add('on');
+      document.body.classList.add('lbox-open');
+      closeBtn.focus();
+    }
+    function closeBox() {
+      lbox.classList.remove('on');
+      document.body.classList.remove('lbox-open');
+      big.removeAttribute('src');
+      shots[at].focus();   // về đúng ảnh vừa xem
+    }
+
+    shots.forEach(function (a, i) {
+      a.addEventListener('click', function (e) {
+        // Ctrl, Cmd, Shift + bấm: để trình duyệt mở tab hay cửa sổ mới như thường
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        openBox(i);
+      });
+    });
+    closeBtn.addEventListener('click', closeBox);
+    prevBtn.addEventListener('click', function () { showShot(at - 1); });
+    nextBtn.addEventListener('click', function () { showShot(at + 1); });
+    lbox.addEventListener('click', function (e) { if (e.target === lbox) closeBox(); });
+    document.addEventListener('keydown', function (e) {
+      if (!lbox.classList.contains('on')) return;
+      if (e.key === 'Escape') closeBox();
+      if (e.key === 'ArrowLeft') showShot(at - 1);
+      if (e.key === 'ArrowRight') showShot(at + 1);
+    });
+  }
+
   /* ---------- Tìm kiếm ----------
      Khớp theo tên bài và tag. Gõ #tag để lọc riêng theo tag; tag
      lồng nhau nên #triet-hoc bắt luôn #triet-hoc/ban-the.

@@ -173,7 +173,7 @@ Documents are copied verbatim from the GEMs repository and link to each other by
 
 No declaration is needed; `_data/albums.js` and `_data/books.js` scan the folders at build time.
 
-- **Albums:** `content/p's gems/<Character>/` is one album. Images can sit directly in it or in subfolders, and each subfolder becomes a named group. The `photo` shortcode resizes each image with eleventy-img into two WebP widths (400 px for the grid, 2000 px for the lightbox). The originals are not published.
+- **Albums:** `content/p's gems/<Character>/` is one album. Images can sit directly in it or in subfolders, and each subfolder becomes a named group. The `photo` shortcode resizes each image with eleventy-img into two WebP widths (400 px for the grid, and up to 2000 px for the lightbox; a smaller original is never enlarged). The originals are not published.
 - **Books:** every file in `content/books/` becomes a downloadable entry. An optional `content/books/books.json` maps file names to `{ "title", "description" }`. The folder does not exist yet, so the Books section is currently empty.
 
 ## Interface strings and languages

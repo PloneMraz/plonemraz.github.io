@@ -693,6 +693,9 @@ html[data-ui-lang="vi"] .langtoggle:hover { border-color: var(--destructive); }
   inset: 0;
   z-index: 60;
   display: none;
+  /* Hàng và cột không cao, rộng hơn khung: thiếu dòng này thì ảnh dọc
+     giữ nguyên cỡ và bị cắt mất phần dưới. */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   padding: clamp(.75rem, 3vw, 2.5rem);
   background: color-mix(in oklab, var(--background) 92%, transparent);
@@ -729,6 +732,7 @@ html[data-ui-lang="vi"] .langtoggle:hover { border-color: var(--destructive); }
   font: .8125rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
   color: var(--muted-foreground);
 }
+.lbox [hidden] { display: none; }
 body.lbox-open { overflow: hidden; }
 
 /* --- Trạng thái rỗng của thanh dọc --- */
